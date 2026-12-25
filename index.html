@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070e19" />
+    <meta
+      name="description"
+      content="Construis ton sabre laser en 3D, explore les archives et relève six épreuves de la Force sur Ilum."
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/src/images/ilum.webp" as="image" />
+    <title>Kyber Forge · Atelier de sabres laser</title>
+  </head>
+  <body>
+    <main>
+      <section class="sky" aria-label="Atelier">
+        <header>
+          <div class="brand">
+            <img src="/mark.svg" alt="" width="44" height="48" />
+            <div>Kyber <b>Forge</b></div>
+          </div>
+          <nav aria-label="Menu principal">
+            <button data-action="atelier" aria-current="page"><i data-icon="hammer"></i>Atelier</button>
+            <button data-action="collection" aria-label="Collection">
+              <i data-icon="layers"></i><span>Collection</span>
+            </button>
+            <button data-action="archives" aria-label="Archives">
+              <i data-icon="book"></i><span>Archives</span>
+            </button>
+          </nav>
+          <div class="utilities">
+            <button class="round" data-action="sound" aria-label="Son" aria-pressed="true">
+              <i data-icon="volume"></i>
+            </button>
+            <button class="round desktop" data-action="screen" aria-label="Plein écran">
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+        </header>
+        <div class="scene">
+          <div class="nameplate">
+            <div class="eyebrow"><span class="flourish"></span>Sabre laser</div>
+            <button data-action="rename" aria-label="Renommer le sabre">
+              <h1></h1>
+              <i data-icon="pencil"></i>
+            </button>
+          </div>
+          <div class="reticle" aria-hidden="true"></div>
+          <div
+            id="viewport"
+            aria-label="Sabre laser, glisser pour pivoter ou utiliser les touches fléchées"
+            tabindex="0"
+          >
+            <canvas id="beam"></canvas><canvas id="model"></canvas><canvas id="halo"></canvas>
+          </div>
+          <div class="tools">
+            <div class="switches">
+              <button data-action="power" class="button ghost">
+                <i data-icon="power"></i><span>Éteindre</span>
+              </button>
+              <button class="round" data-action="zoom" aria-label="Voir le sabre entier">
+                <i data-icon="zoomOut"></i>
+              </button>
+            </div>
+            <button
+              class="rotate"
+              data-action="rotate"
+              aria-label="Tourner le manche d’un quart de tour"
+            >
+              <i data-icon="rotate"></i><span>Glisser pour pivoter</span>
+            </button>
+            <button data-action="save" class="button gold">
+              <i data-icon="bookmark"></i>Enregistrer
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="workbench" aria-label="Composants du sabre">
+        <div class="tabs" role="tablist" aria-label="Catégories"></div>
+        <div class="panel" role="tabpanel">
+          <div id="options" aria-label="Pièces disponibles"></div>
+          <aside></aside>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="modal-heading"></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "forge-kyber",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 3000 --host 0.0.0.0 --strictPort",
+    "build": "vite build && node tools/cache-manifest.js",
+    "start": "node tools/server.js",
+    "test": "node --test --test-isolation=none",
+    "format": "prettier --write src tests/*.js tools/*.js index.html vite.config.js",
+    "portable": "node tools/portable.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/cinzel": "^5.2.0",
+    "@fontsource/orbitron": "^5.2.0",
+    "lucide": "^0.544.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "vite": "^7.3.1"
+  }
+}
